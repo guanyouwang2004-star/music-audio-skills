@@ -4,7 +4,7 @@ Four independent Codex skills for music analysis, listening experiments, paper r
 
 ## Quick start / 快速开始
 
-Download the repository ZIP and extract it. Run these checks from the extracted folder with Python 3.10 or later.
+[Download v1.0.0](https://github.com/guanyouwang2004-star/music-audio-skills/releases/download/v1.0.0/music-audio-skills-v1.0.0.zip) and extract it. Run these checks from the extracted folder with Python 3.10 or later.
 
 ```sh
 python3 -B -m unittest -v
@@ -22,6 +22,10 @@ Inspect the files, then copy any desired folder from [skills](skills) to your Co
 
 ## Feedback / 反馈与验收
 
-Use Issues → New issue → Feedback or bug report. Include the commit, input format, reproducible steps and expected result. Share synthetic samples only. Never post private recordings or personal application material.
+Use the [feedback form](https://github.com/guanyouwang2004-star/music-audio-skills/issues/new?template=feedback.md). Include the commit, input format, reproducible steps and expected result. Share synthetic samples only. Never post private recordings or personal application material.
 
 For defects, keep the smallest failing case, add a property test across related inputs, verify failure on the previous version and run the full suite after fixing. For sound preferences, compare level-matched blind examples before changing defaults. Record the issue and verification in the change description. Downloads alone do not measure listening quality.
+
+## License
+
+[MIT](LICENSE). Keep the copyright and permission notices with copies or substantial portions. This release includes no audio recordings, datasets or model weights.
