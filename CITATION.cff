@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it in your research."
+title: Music Audio Skills
+type: software
+authors:
+  - name: guanyouwang2004-star
+version: 1.1.0
+date-released: 2026-12-20
+license: MIT
+repository-code: https://github.com/guanyouwang2004-star/music-audio-skills
+url: https://github.com/guanyouwang2004-star/music-audio-skills/releases/tag/v1.1.0
+keywords:
+  - music information retrieval
+  - perceptual audio
+  - reproducible research

@@ -1,31 +1,49 @@
+![Music Audio Skills](docs/cover.svg)
+
+[![Tests](https://github.com/guanyouwang2004-star/music-audio-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/guanyouwang2004-star/music-audio-skills/actions/workflows/tests.yml) [![Version](https://img.shields.io/github/v/release/guanyouwang2004-star/music-audio-skills)](https://github.com/guanyouwang2004-star/music-audio-skills/releases/latest) [![MIT](https://img.shields.io/badge/license-MIT-128675)](LICENSE) [![Downloads](https://img.shields.io/github/downloads/guanyouwang2004-star/music-audio-skills/total)](https://github.com/guanyouwang2004-star/music-audio-skills/releases)
+
+[简体中文](README.zh-CN.md) · [ZIP v1.1.0](https://github.com/guanyouwang2004-star/music-audio-skills/releases/download/v1.1.0/music-audio-skills-v1.1.0.zip) · [Feedback / 反馈](https://github.com/guanyouwang2004-star/music-audio-skills/issues/new?template=feedback.md)
+
 # Music Audio Skills
 
-Four independent Codex skills for music analysis, listening experiments, paper replication and audio career planning. Skill instructions are in Chinese. Python helpers use the standard library, run locally and print JSON. No telemetry, API keys, models or audio uploads.
+Listen to an eight-note phrase before and after low-pass filtering. Check whether the pulse stays at 120 BPM, then explore blind scoring, paired metrics and portfolio evidence.
 
-## Quick start / 快速开始
+**[A · Original](examples/before.wav)　 /　 [B · Filtered](examples/after.wav)**
 
-[Download v1.0.0](https://github.com/guanyouwang2004-star/music-audio-skills/releases/download/v1.0.0/music-audio-skills-v1.0.0.zip) and extract it. Run these checks from the extracted folder with Python 3.10 or later.
+Compare the brightness of the fourth note at 1.5 s. Both clips use 16 kHz mono PCM16. B uses a one-pole low-pass (900 Hz design parameter) and global RMS matching. RMS matching cannot guarantee equal perceived loudness.
+
+## Run the demo
+
+Download the ZIP, extract it, then run in the extracted folder with Python 3.10+. All four helpers run offline with the standard library.
 
 ```sh
 python3 -B -m unittest -v
-python3 skills/perceptual-audio-evaluation/scripts/abx.py 42 20
+python3 -B examples/demo.py
 ```
 
-Inspect the files, then copy any desired folder from [skills](skills) to your Codex skills directory, typically ~/.codex/skills/. Keep its folder name and avoid overwriting existing skills. Start a new session and use the corresponding prompt.
+The second command regenerates both WAVs in demo-output/ and prints JSON. Pass a different output directory to keep an earlier run.
 
-| Skill | Try this | Boundary |
-|---|---|---|
-| [music-information-retrieval](skills/music-information-retrieval/SKILL.md) | 用 $music-information-retrieval 检查鼓点速度与倍速歧义 | PCM16 WAV pulse baseline, first 60 seconds. No automatic key or genre model |
-| [perceptual-audio-evaluation](skills/perceptual-audio-evaluation/SKILL.md) | 用 $perceptual-audio-evaluation 设计修复前后的 ABX 实验 | Operator key and scoring only. Playback is separate |
-| [audio-paper-research](skills/audio-paper-research/SKILL.md) | 用 $audio-paper-research 核对音乐补全论文并比较逐曲指标 | Local paired CSV analysis. Literature retrieval uses the host agent |
-| [apple-audio-career](skills/apple-audio-career/SKILL.md) | 用 $apple-audio-career 对照一份职位与项目证据 | Local evidence checklist. Independent, unaffiliated with Apple |
+## Install and verify
 
-## Feedback / 反馈与验收
+Inspect and copy one or more folders under [skills](skills) into ~/.codex/skills/ without overwriting existing files. Start a new session and use the prompts below. Skill instructions are in Chinese. The helpers also run independently.
 
-Use the [feedback form](https://github.com/guanyouwang2004-star/music-audio-skills/issues/new?template=feedback.md). Include the commit, input format, reproducible steps and expected result. Share synthetic samples only. Never post private recordings or personal application material.
+| Prompt | Expected demo result and scope |
+|---|---|
+| [$music-information-retrieval](skills/music-information-retrieval/SKILL.md) Check the beat grid | 8 onsets in both clips, 120 BPM. Regular pulses only, first 60 s. |
+| [$perceptual-audio-evaluation](skills/perceptual-audio-evaluation/SKILL.md) Score an ABX session | Simulated ABBA, 3/4, one-sided p = 0.3125. No human trials or playback. |
+| [$audio-paper-research](skills/audio-paper-research/SKILL.md) Compare paired scores | Synthetic scores, mean improvement +1. Three tracks cannot support a general claim. |
+| [$apple-audio-career](skills/apple-audio-career/SKILL.md) Audit project evidence | Mock matrix lacks C++ and listening evidence. Independent of Apple. |
 
-For defects, keep the smallest failing case, add a property test across related inputs, verify failure on the previous version and run the full suite after fixing. For sound preferences, compare level-matched blind examples before changing defaults. Record the issue and verification in the change description. Downloads alone do not measure listening quality.
+## How the examples connect
 
-## License
+```text
+examples/demo.py
+  ├─ synth → A / low-pass → B → pulse.py → BPM
+  ├─ simulated answers → abx.py → p
+  ├─ scores.csv → paired.py → Δ + bootstrap
+  └─ matrix.csv → gaps.py → evidence gaps
+```
 
-[MIT](LICENSE). Keep the copyright and permission notices with copies or substantial portions. This release includes no audio recordings, datasets or model weights.
+[Examples · 示例](examples/README.md) · [Changes · 更新](CHANGELOG.md) · [Roadmap · 规划](ROADMAP.md) · [Contribute · 贡献](CONTRIBUTING.md) · [Cite · 引用](CITATION.cff) · [MIT](LICENSE)
+
+Keep copyright and permission notices with copies or substantial portions. No telemetry, recordings from users, models or training sets are included.
